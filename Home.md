@@ -1,22 +1,35 @@
-# Prebyte Wiki
+# Prebyte CLI Wiki
 
-Prebyte is text templating CLI and C++ library with includes, control flow, Lua opt-in, compiled templates, builtins, and user-defined functions.
+[Prebyte](https://github.com/Coditary/Prebyte) is the command-line tool for the Prebyte templating engine. It renders `.pbt` templates, manages settings and profiles, and packages releases.
+
+The template language, builtins, Lua, rules, and embed APIs are documented in the **[prebyte-engine wiki](https://github.com/Coditary/prebyte-engine/wiki)**.
 
 ## Pages
 
-1. [CLI](CLI)
-2. [Template Syntax](Template-Syntax)
-3. [Builtins](Builtins)
-4. [Functions](Functions)
-5. [Lua](Lua)
-6. [Rules and Settings](Rules-and-Settings)
-7. [C++ API](C++-API)
-8. [Architecture](Architecture)
-9. [Examples](Examples)
+1. [Installation](Installation)
+2. [CLI](CLI)
 
-## Quick Example
+## Quick start
+
+```bash
+prebyte input.txt
+prebyte input.txt -o output.txt -Dname=Ada
+cat input.txt | prebyte
+```
 
 ```txt
-{{ fn greet(name) }}Hello {{ name }} from {{ __OS__ }}{{ endfn }}
-{{ greet("Ada") }}
+Hello {{ name }}
 ```
+
+```bash
+prebyte greeting.pbt -Dgreeting=World
+```
+
+## Where to read next
+
+| Topic | Wiki |
+| --- | --- |
+| Commands, flags, profiles | [CLI](CLI) |
+| Build from source, Docker, releases | [Installation](Installation) |
+| Template syntax, Lua, builtins | [prebyte-engine wiki](https://github.com/Coditary/prebyte-engine/wiki) |
+| C++ / C embed APIs | [prebyte-engine C++ API](https://github.com/Coditary/prebyte-engine/wiki/C++-API) |

@@ -1,6 +1,8 @@
 # CLI
 
-## Basic Usage
+Template language reference: **[prebyte-engine wiki](https://github.com/Coditary/prebyte-engine/wiki/Template-Syntax)**.
+
+## Basic usage
 
 ```bash
 prebyte input.txt
@@ -37,13 +39,15 @@ prebyte -- foo bar
 11. `--benchmark`
 12. `-X, --debug`
 
-## Render Args
+## Render args
 
 1. Extra positional values after input are available as `ARGS[index]`.
 2. In stdin mode use `--` before args.
 3. Bare `ARGS` is invalid.
 
-## Explain Topics
+## Explain topics
+
+Run `prebyte -e <topic>` for built-in help:
 
 1. `rule`
 2. `ignore`
@@ -51,3 +55,14 @@ prebyte -- foo bar
 4. `truthiness`
 5. `lua`
 6. `ARGS`
+
+## Rules and settings
+
+Runtime rules and YAML settings are engine features. See [Rules and Settings](https://github.com/Coditary/prebyte-engine/wiki/Rules-and-Settings) in the engine wiki.
+
+Typical CLI usage:
+
+```bash
+prebyte input.txt --rule strict_variables=true
+prebyte input.txt -s settings.yaml -p friendly
+```
